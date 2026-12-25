@@ -1,0 +1,1844 @@
+<!--
+=====================================================================
+  VERTEX ACADEMY OF EDUCATION — CUSTOMISATION GUIDE
+=====================================================================
+  All editable content lives in the `SITE_CONFIG` object inside the
+  <script> tag near the bottom of this file. You can update:
+    - phones, whatsapp number, Instagram URL
+    - branch addresses & Google Maps links (leave empty to hide button)
+    - batch timings & weekly timetable
+    - faculty names, subjects, qualifications, and optional experience
+    - SHOW_RESULTS / results[] (set SHOW_RESULTS: true to display)
+    - SHOW_REVIEWS / reviews[] (set SHOW_REVIEWS: true to display)
+    - FAQ items
+
+  OPTIONAL IMAGES (place in the same folder as index.html):
+    logo.png, building.jpg, class1.jpg, class2.jpg,
+    library1.jpg, library2.jpg, faculty1.jpg, faculty2.jpg, faculty3.jpg
+  If any image is missing, a tasteful fallback is shown automatically.
+=====================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vertex Academy of Education | Coaching Institute &amp; Study Library in Bairagarh, Bhopal</title>
+  <meta name="description" content="Vertex Academy of Education in Bairagarh, Bhopal — An ISO 9001:2015 Certified Institute offering NEET, JEE, Class 6-12 (MP Board &amp; CBSE) coaching, competitive exam mentorship, and 24/7 Vertex Study Library." />
+  <meta property="og:title" content="Vertex Academy of Education | Bairagarh, Bhopal" />
+  <meta property="og:description" content="A path of success to peak... NEET, JEE, MP Board &amp; CBSE (Class 6-12) coaching and 24/7 study library in Bairagarh, Bhopal." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0B1F4B" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "Vertex Academy of Education",
+    "description": "An ISO 9001:2015 Certified coaching institute and study library in Bairagarh, Bhopal for NEET, JEE, Class 6-12 (MP Board & CBSE), and competitive exams.",
+    "telephone": "+918889995273",
+    "sameAs": ["https://www.instagram.com/vertex.academy"],
+    "department": [
+      {
+        "@type": "EducationalOrganization",
+        "name": "Vertex Academy of Education - Branch 1",
+        "telephone": "+918889995273",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Near Sindhu Samaj School, Bairagarh",
+          "addressLocality": "Bhopal",
+          "addressRegion": "MP",
+          "addressCountry": "IN"
+        }
+      },
+      {
+        "@type": "EducationalOrganization",
+        "name": "Vertex Academy of Education - Branch 2",
+        "telephone": "+918889995275",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "S-6 Sarvoday Colony, CTO, Bairagarh",
+          "addressLocality": "Bhopal",
+          "addressRegion": "MP",
+          "addressCountry": "IN"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --navy: #0B1F4B;
+      --navy-deep: #071433;
+      --navy-soft: #132c63;
+      --red: #D62828;
+      --red-dark: #b31e1e;
+      --yellow: #F5D54A;
+      --yellow-soft: #fdf4c4;
+      --ink: #111111;
+      --muted: #4b5563;
+      --bg: #FAF8F2;
+      --surface: #FFFFFF;
+      --border: rgba(11, 31, 75, 0.12);
+      --shadow-sm: 0 4px 16px rgba(11, 31, 75, 0.06);
+      --shadow-md: 0 12px 32px rgba(11, 31, 75, 0.10);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --container: 1180px;
+      --font-head: 'Fraunces', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 72px; /* space for mobile sticky bar */
+    }
+
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; font-size: 1rem; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-head);
+      color: var(--navy);
+      line-height: 1.18;
+      margin: 0 0 0.75rem;
+      font-weight: 700;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.65rem;
+    }
+
+    .section {
+      padding: 4.25rem 0;
+      position: relative;
+    }
+
+    @media (min-width: 900px) {
+      .section { padding: 5.5rem 0; }
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.85rem, 4vw, 2.65rem);
+    }
+
+    .section-header p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 1.02rem;
+    }
+
+    /* Peak / V Divider Motif */
+    .peak-divider {
+      width: 100%;
+      height: 36px;
+      overflow: hidden;
+      line-height: 0;
+      display: block;
+    }
+    .peak-divider svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(214, 40, 40, 0.25);
+    }
+    .btn-primary:hover { background: var(--red-dark); transform: translateY(-1px); }
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+    }
+    .btn-navy:hover { background: var(--navy-soft); transform: translateY(-1px); }
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--ink);
+    }
+    .btn-yellow:hover { filter: brightness(0.95); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+    .btn-outline:hover { background: var(--navy); color: #fff; }
+    .btn-outline-light {
+      background: transparent;
+      border-color: rgba(255,255,255,0.45);
+      color: #fff;
+    }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.12); border-color: #fff; }
+    .btn-wa {
+      background: #1B873F;
+      color: #fff;
+    }
+    .btn-wa:hover { background: #156e33; transform: translateY(-1px); }
+    .btn-sm { padding: 0.55rem 1rem; font-size: 0.85rem; }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 242, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 70px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-head);
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+    }
+    .brand img {
+      height: 40px;
+      width: auto;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+    .brand-fallback {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-head);
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.06em;
+    }
+    .brand-fallback-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--navy);
+      color: var(--yellow);
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.35rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--navy);
+    }
+    .nav-links a:hover { color: var(--red); }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .header-actions .btn-text-desktop { display: none; }
+    @media (min-width: 980px) {
+      .nav-links { display: flex; }
+      .header-actions .btn-text-desktop { display: inline; }
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background: var(--navy);
+      color: #fff;
+      padding: 4.5rem 0 5rem;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 82% 20%, rgba(245, 213, 74, 0.16), transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(214, 40, 40, 0.22), transparent 42%);
+      pointer-events: none;
+    }
+    .hero-peak-bg {
+      position: absolute;
+      right: -60px;
+      bottom: -10px;
+      width: min(560px, 75vw);
+      height: auto;
+      opacity: 0.1;
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      display: grid;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    @media (min-width: 900px) {
+      .hero-grid { grid-template-columns: 1.2fr 0.8fr; }
+    }
+    .iso-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--yellow);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.35rem;
+      letter-spacing: 0.02em;
+    }
+    .hero h1 {
+      color: #fff;
+      font-size: clamp(2.3rem, 5.4vw, 3.8rem);
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+    .hero h1 span { color: var(--yellow); }
+    .hero-sub {
+      color: rgba(255,255,255,0.88);
+      font-size: 1.08rem;
+      max-width: 56ch;
+      margin: 0 0 1.75rem;
+    }
+    .hero-motto {
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      font-weight: 600;
+      margin-bottom: 1.6rem;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+    }
+    .fact-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+    .hero-visual {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      backdrop-filter: blur(8px);
+    }
+    .hero-visual-title {
+      font-family: var(--font-head);
+      font-size: 1.25rem;
+      color: var(--yellow);
+      margin-bottom: 0.85rem;
+    }
+    .hero-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.7rem;
+      font-size: 0.93rem;
+      color: rgba(255,255,255,0.9);
+    }
+    .hero-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+    .hero-list svg { flex-shrink: 0; margin-top: 3px; color: var(--yellow); }
+
+    /* Cards & Grids */
+    .grid {
+      display: grid;
+      gap: 1.35rem;
+    }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 960px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .card p { color: var(--muted); margin: 0; font-size: 0.95rem; }
+
+    .course-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.28rem 0.65rem;
+      border-radius: 6px;
+      background: var(--yellow-soft);
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+    }
+    .course-card {
+      border-top: 4px solid var(--navy);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .course-card.accent-red { border-top-color: var(--red); }
+    .exam-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+    }
+    .exam-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    /* Why Vertex */
+    .why-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(11, 31, 75, 0.07);
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      margin-bottom: 1rem;
+    }
+    .why-card .icon-box { color: var(--red); background: rgba(214, 40, 40, 0.08); }
+
+    /* Teaching Method Timeline */
+    .timeline {
+      display: grid;
+      gap: 1rem;
+      counter-reset: step;
+    }
+    @media (min-width: 860px) {
+      .timeline { grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.4rem 1.2rem;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--yellow);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+      margin-bottom: 0.85rem;
+    }
+    .step-card h3 { font-size: 1.12rem; margin-bottom: 0.35rem; }
+    .step-card p { font-size: 0.88rem; color: var(--muted); margin: 0; }
+
+    /* Gallery & Fallback Images */
+    .media-frame {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--navy) 0%, #1d3c7a 60%, var(--red) 140%);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .media-frame:hover img { transform: scale(1.03); }
+    .media-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.25rem;
+      color: #fff;
+      background: linear-gradient(135deg, #0B1F4B 0%, #173473 65%, #234791 100%);
+    }
+    .media-fallback span {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      color: var(--yellow);
+      margin-bottom: 0.25rem;
+    }
+    .media-fallback small {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.8);
+    }
+    .gallery-caption {
+      margin-top: 1.25rem;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border-left: 4px solid var(--yellow);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Vertex Library Feature Section */
+    .library-section {
+      background: var(--navy-deep);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .library-section h2, .library-section h3 { color: #fff; }
+    .library-section .eyebrow { color: var(--yellow); }
+    .library-layout {
+      display: grid;
+      gap: 2.25rem;
+      align-items: center;
+    }
+    @media (min-width: 920px) {
+      .library-layout { grid-template-columns: 1.05fr 0.95fr; }
+    }
+    .lib-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      margin: 1.5rem 0 1.85rem;
+    }
+    .lib-feature {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .lib-feature svg { color: var(--yellow); flex-shrink: 0; }
+    .lib-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+    .lib-photos .media-frame { border-color: rgba(255,255,255,0.15); }
+    .lib-photos .media-frame:first-child { grid-column: span 2; aspect-ratio: 16 / 9; }
+
+    /* Batch Timings */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-top: 1rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.93rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) { background: rgba(11, 31, 75, 0.025); }
+
+    /* Faculty */
+    .faculty-card {
+      text-align: center;
+      padding: 1.75rem 1.4rem;
+    }
+    .faculty-avatar {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 1.1rem;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--yellow);
+      background: var(--navy);
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    .faculty-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .faculty-initials {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--yellow);
+      letter-spacing: 0.04em;
+    }
+    .faculty-subject {
+      color: var(--red);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+    }
+    .faculty-qual {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin: 0;
+    }
+
+    /* Offers */
+    .offer-banner {
+      background: linear-gradient(135deg, var(--yellow) 0%, #f0c929 100%);
+      color: var(--ink);
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      display: grid;
+      gap: 1.5rem;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+    }
+    @media (min-width: 820px) {
+      .offer-banner { grid-template-columns: 1.4fr 0.6fr; }
+    }
+    .offer-banner h2 { color: var(--ink); }
+    .offer-note {
+      background: rgba(255,255,255,0.68);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.2rem;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+
+    /* Demo Form */
+    .form-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      gap: 2rem;
+    }
+    @media (min-width: 860px) {
+      .form-wrap { grid-template-columns: 0.9fr 1.1fr; padding: 2.75rem; }
+    }
+    .form-grid {
+      display: grid;
+      gap: 1rem;
+    }
+    @media (min-width: 560px) {
+      .form-grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.78rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(11, 31, 75, 0.2);
+      background: var(--bg);
+      color: var(--ink);
+      transition: border-color 0.2s ease;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--navy);
+      background: #fff;
+    }
+    .form-thanks {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-sm);
+      background: #e8f5ec;
+      border: 1px solid #1B873F;
+      color: #0f5226;
+      font-size: 0.93rem;
+      font-weight: 500;
+    }
+
+    /* Locations */
+    .location-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .location-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.35rem;
+    }
+    .location-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: grid;
+      gap: 0.75rem;
+      max-width: 820px;
+    }
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--navy);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.35rem;
+      color: var(--red);
+      font-weight: 400;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+    details.faq-item[open] summary::after { transform: rotate(45deg); }
+    details.faq-item p {
+      margin: 0.75rem 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.86);
+      padding: 3.5rem 0 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+    @media (min-width: 768px) {
+      .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; }
+    }
+    .site-footer h4 {
+      color: var(--yellow);
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.85rem;
+    }
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.92rem;
+    }
+    .footer-links a:hover { color: var(--yellow); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.14);
+      padding-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.84rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* Floating WhatsApp & Mobile Sticky Bar */
+    .fab-wa {
+      position: fixed;
+      right: 18px;
+      bottom: 84px;
+      z-index: 60;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #1B873F;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 24px rgba(27, 135, 63, 0.38);
+      transition: transform 0.2s ease;
+    }
+    .fab-wa:hover { transform: scale(1.06); }
+    @media (min-width: 768px) {
+      .fab-wa { bottom: 24px; right: 24px; }
+    }
+
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 55;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      box-shadow: 0 -4px 20px rgba(11, 31, 75, 0.08);
+    }
+    @media (min-width: 768px) {
+      .mobile-bar { display: none; }
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. STICKY HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Vertex Academy of Education Home">
+        <img id="site-logo" src="logo.png" alt="Vertex Academy Logo" />
+        <span id="site-logo-fallback" class="brand-fallback" style="display:none;">
+          <span class="brand-fallback-mark">V</span>
+          <span>VERTEX</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#courses">Courses</a>
+        <a href="#library">Library</a>
+        <a href="#batches">Batches</a>
+        <a href="#faculty">Faculty</a>
+        <a href="#locations">Locations</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a id="header-call" href="tel:8889995273" class="btn btn-outline btn-sm" aria-label="Call Vertex Academy">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span class="btn-text-desktop">Call</span>
+        </a>
+        <a id="header-wa" href="https://wa.me/918889995273" target="_blank" rel="noopener" class="btn btn-wa btn-sm" aria-label="WhatsApp Vertex Academy">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span class="btn-text-desktop">WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2. HERO -->
+    <section class="hero">
+      <svg class="hero-peak-bg" viewBox="0 0 500 320" fill="none" aria-hidden="true">
+        <path d="M20 300 L180 60 L260 180 L350 30 L480 300" stroke="#F5D54A" stroke-width="14" stroke-linejoin="round"/>
+        <path d="M90 300 L220 120 L310 240 L410 100 L490 300" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+      </svg>
+
+      <div class="container hero-grid">
+        <div>
+          <div class="iso-badge" id="iso-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span>An ISO 9001:2015 Certified Institute</span>
+          </div>
+          <h1>A path of success to <span>peak...</span></h1>
+          <p class="hero-sub">
+            Focused coaching in Bairagarh, Bhopal for NEET, JEE, and Class 6–12 (MP Board &amp; CBSE) — paired with a dedicated 24/7 study library.
+          </p>
+          <div class="hero-motto">Learn &middot; Grow &middot; Succeed</div>
+          <div class="hero-ctas">
+            <a href="#demo-form" class="btn btn-primary">Book a Free Demo</a>
+            <a href="#courses" class="btn btn-outline-light">Explore Courses</a>
+          </div>
+          <div class="fact-chips">
+            <span class="chip">2 Branches</span>
+            <span class="chip">Hindi and English Medium</span>
+            <span class="chip">MP Board and CBSE</span>
+            <span class="chip">Free Demo Classes</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-visual-title">Better Environment, Brighter Future</div>
+          <ul class="hero-list">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Small batches for personal attention</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>AC smart-board classrooms in Bairagarh</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Regular topic-wise, unit-wise &amp; Sunday tests</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Dedicated 24/7 Vertex Study Library</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>10-day free demo before enrolment</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="peak-divider" aria-hidden="true" style="background: var(--bg);">
+      <svg viewBox="0 0 1440 48" preserveAspectRatio="none"><polygon points="0,0 1440,0 720,46" fill="#0B1F4B"/></svg>
+    </div>
+
+    <!-- 3. COURSES -->
+    <section class="section reveal" id="courses">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Courses &amp; Programs</div>
+          <h2>Structured preparation for boards and competitive exams</h2>
+          <p>Available in both Hindi and English medium at our Bairagarh, Bhopal centres.</p>
+        </div>
+
+        <div class="grid grid-2">
+          <article class="card course-card accent-red">
+            <div>
+              <span class="course-tag">Medical Entrance</span>
+              <h3>NEET</h3>
+              <p>Focused coaching in Physics, Chemistry, and Biology aligned with NCERT concepts, regular testing, and doubt-clearing sessions.</p>
+            </div>
+            <a href="#demo-form" class="btn btn-outline btn-sm" style="align-self:flex-start;">Enquire for NEET</a>
+          </article>
+
+          <article class="card course-card accent-red">
+            <div>
+              <span class="course-tag">Engineering Entrance</span>
+              <h3>JEE</h3>
+              <p>Concept-first preparation for Physics, Chemistry, and Mathematics with structured problem practice and periodic unit tests.</p>
+            </div>
+            <a href="#demo-form" class="btn btn-outline btn-sm" style="align-self:flex-start;">Enquire for JEE</a>
+          </article>
+
+          <article class="card course-card">
+            <div>
+              <span class="course-tag">MP Board &amp; CBSE</span>
+              <h3>Class 6–12 Boards</h3>
+              <p>Strong academic foundation and board exam readiness across Hindi and English medium with weekly and monthly assessments.</p>
+            </div>
+            <a href="#batches" class="btn btn-outline btn-sm" style="align-self:flex-start;">View Batch Timings</a>
+          </article>
+
+          <article class="card course-card">
+            <div>
+              <span class="course-tag">Guidance &amp; Direction</span>
+              <h3>Mentorship for Competitive Exams</h3>
+              <p>Guidance and exam mentorship for students preparing for national and state-level competitive examinations.</p>
+              <div class="exam-pills">
+                <span class="exam-pill">CUET</span>
+                <span class="exam-pill">CLAT</span>
+                <span class="exam-pill">NDA</span>
+                <span class="exam-pill">CDS</span>
+                <span class="exam-pill">Bank</span>
+                <span class="exam-pill">SSC</span>
+                <span class="exam-pill">Railway</span>
+                <span class="exam-pill">And more</span>
+              </div>
+            </div>
+            <a href="#demo-form" class="btn btn-outline btn-sm" style="align-self:flex-start;">Ask About Mentorship</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WHY VERTEX -->
+    <section class="section why-section reveal" id="why-vertex">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Why Vertex</div>
+          <h2>Your Success, Our Priority</h2>
+          <p>Every detail of our academic environment in Bairagarh is built around consistent practice and personal attention.</p>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="card why-card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Small Batches</h3>
+            <p>Limited batch sizes so every student can ask questions freely and receive individual attention.</p>
+          </div>
+
+          <div class="card why-card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <h3>Regular Test Series</h3>
+            <p>Weekly topic-wise and unit-wise tests, monthly unit-wise tests, and dedicated Sunday tests.</p>
+          </div>
+
+          <div class="card why-card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <h3>Doubt Sessions</h3>
+            <p>Doubt-clearing sessions conducted on holidays and on regular class days whenever needed.</p>
+          </div>
+
+          <div class="card why-card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>AC Smart-Board Classrooms</h3>
+            <p>Fully furnished, air-conditioned classrooms equipped with smart boards and comfortable benches.</p>
+          </div>
+
+          <div class="card why-card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <h3>Dedicated Study Library</h3>
+            <p>Access to Vertex Library in Bairagarh for quiet, distraction-free self-study with 24/7 access.</p>
+          </div>
+
+          <div class="card why-card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3>Hindi &amp; English Medium</h3>
+            <p>Teaching support for both MP Board and CBSE students in the medium they are comfortable with.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TEACHING METHOD -->
+    <section class="section reveal" id="method">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Teaching Method</div>
+          <h2>A steady five-step learning cycle</h2>
+          <p>Simple, repeatable steps that turn classroom lessons into exam confidence.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Concept</h3>
+            <p>Clear explanations using smart boards and practical examples.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Practice</h3>
+            <p>Guided problem-solving and regular homework exercises.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Weekly Test</h3>
+            <p>Topic-wise, unit-wise, monthly, and Sunday assessments.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <h3>Doubt-Clearing</h3>
+            <p>Extra support on class days and holidays to resolve gaps.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">5</div>
+            <h3>Review</h3>
+            <p>Feedback and revision to strengthen weaker chapters.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CLASSROOMS GALLERY -->
+    <section class="section reveal" id="classrooms" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Campus &amp; Classrooms</div>
+          <h2>Designed for focused learning</h2>
+        </div>
+
+        <div class="grid grid-3" id="classroom-gallery"></div>
+
+        <p class="gallery-caption">
+          Fully furnished, air-conditioned smart-board classrooms with comfortable benches in Bairagarh, Bhopal — built to keep students comfortable and attentive through every session.
+        </p>
+      </div>
+    </section>
+
+    <!-- 7. VERTEX LIBRARY -->
+    <section class="section library-section reveal" id="library">
+      <div class="container library-layout">
+        <div>
+          <div class="eyebrow">Vertex Study Library &middot; Bairagarh, Bhopal</div>
+          <h2 style="font-size: clamp(2rem, 4.2vw, 2.85rem);">Your Dream Needs The Right Space</h2>
+          <p style="color: rgba(255,255,255,0.85); max-width: 54ch;">
+            A calm, dedicated self-study space designed for board, NEET, JEE, and competitive exam aspirants who need uninterrupted focus.
+          </p>
+
+          <div class="lib-features">
+            <div class="lib-feature">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Peaceful study environment</span>
+            </div>
+            <div class="lib-feature">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+              <span>High-speed Wi-Fi</span>
+            </div>
+            <div class="lib-feature">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+              <span>AC &amp; proper ventilation</span>
+            </div>
+            <div class="lib-feature">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="6" width="16" height="10" rx="2"/><path d="M6 16v4M18 16v4"/></svg>
+              <span>Comfortable seating</span>
+            </div>
+            <div class="lib-feature">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span>Reference books &amp; material</span>
+            </div>
+            <div class="lib-feature">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>24/7 access</span>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.8rem;">
+            <a id="lib-directions-btn" href="https://share.google/bVFDGsaTA0mnIIgDq" target="_blank" rel="noopener" class="btn btn-yellow">Get Directions</a>
+            <a id="lib-wa-btn" href="#" target="_blank" rel="noopener" class="btn btn-outline-light">Enquire on WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="lib-photos" id="library-gallery"></div>
+      </div>
+    </section>
+
+    <!-- 8. BATCH TIMINGS -->
+    <section class="section reveal" id="batches">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Batch Timings</div>
+          <h2>Current schedule</h2>
+          <p>Reach out by phone or WhatsApp to confirm seat availability for your class and branch.</p>
+        </div>
+
+        <div id="batches-container" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- 9. FACULTY -->
+    <section class="section why-section reveal" id="faculty">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Our Faculty</div>
+          <h2>Dedicated educators guiding every batch</h2>
+        </div>
+
+        <div class="grid grid-3" id="faculty-grid"></div>
+      </div>
+    </section>
+
+    <!-- 10. RESULTS (HIDDEN BY DEFAULT) -->
+    <section class="section reveal" id="results-section" style="display:none;">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Results &amp; Toppers</div>
+          <h2>Student achievements</h2>
+        </div>
+        <div class="grid grid-3" id="results-grid"></div>
+      </div>
+    </section>
+
+    <!-- 11. REVIEWS (HIDDEN BY DEFAULT) -->
+    <section class="section why-section reveal" id="reviews-section" style="display:none;">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Student &amp; Parent Reviews</div>
+          <h2>What families say</h2>
+        </div>
+        <div class="grid grid-3" id="reviews-grid"></div>
+      </div>
+    </section>
+
+    <!-- 12. OFFERS -->
+    <section class="section reveal" id="offers">
+      <div class="container">
+        <div class="offer-banner">
+          <div>
+            <span class="eyebrow" style="color:var(--navy);">Demo &amp; Scholarship</span>
+            <h2>Start with a 10-Day Free Demo</h2>
+            <p style="margin:0; font-size:1.02rem;">
+              Experience our teaching style, classroom environment, and test pattern firsthand before deciding.
+            </p>
+            <div class="offer-note">
+              <strong>Scholarship Note:</strong> Students scoring above 95% in Class 10 or 12 boards may get a 15% fee concession. Contact us for details.<br />
+              <strong>Fees:</strong> Contact us for fee details.
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:0.75rem; align-items:flex-start;">
+            <a href="#demo-form" class="btn btn-navy">Book Your 10-Day Free Demo</a>
+            <a id="offer-call" href="tel:8889995273" class="btn btn-outline" style="border-color:var(--ink); color:var(--ink);">Call to Enquire</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. FREE DEMO FORM -->
+    <section class="section reveal" id="demo-form" style="padding-top:0;">
+      <div class="container">
+        <div class="form-wrap">
+          <div>
+            <div class="eyebrow">Enquiry</div>
+            <h2>Book a Free Demo Class</h2>
+            <p style="color:var(--muted);">
+              Fill in your details and we will open WhatsApp with a pre-filled message so our team in Bairagarh can confirm your demo slot quickly.
+            </p>
+            <div style="margin-top:1.5rem; display:grid; gap:0.6rem; font-size:0.93rem;">
+              <div><strong>Call:</strong> <a id="form-phone-link" href="tel:8889995273" style="color:var(--red); font-weight:600;">8889995273</a></div>
+              <div><strong>Branches:</strong> Branch 1 &amp; Branch 2, Bairagarh, Bhopal</div>
+              <div><strong>Library:</strong> Vertex Library (24/7 Access)</div>
+            </div>
+          </div>
+
+          <form id="enquiry-form" novalidate>
+            <div class="form-grid">
+              <div class="form-grid form-grid-2">
+                <div>
+                  <label for="f-name">Student Name *</label>
+                  <input id="f-name" name="name" type="text" placeholder="Enter full name" required />
+                </div>
+                <div>
+                  <label for="f-phone">Phone Number *</label>
+                  <input id="f-phone" name="phone" type="tel" placeholder="10-digit mobile number" required />
+                </div>
+              </div>
+
+              <div class="form-grid form-grid-2">
+                <div>
+                  <label for="f-class">Class *</label>
+                  <select id="f-class" name="class" required>
+                    <option value="">Select class</option>
+                    <option>Class 6</option>
+                    <option>Class 7</option>
+                    <option>Class 8</option>
+                    <option>Class 9</option>
+                    <option>Class 10</option>
+                    <option>Class 11</option>
+                    <option>Class 12</option>
+                    <option>Dropper / Graduate</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="f-course">Course *</label>
+                  <select id="f-course" name="course" required>
+                    <option value="">Select course</option>
+                    <option>NEET</option>
+                    <option>JEE</option>
+                    <option>Boards (MP Board / CBSE)</option>
+                    <option>Competitive Exam Mentorship</option>
+                    <option>Study Library Only</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="f-branch">Preferred Branch *</label>
+                <select id="f-branch" name="branch" required>
+                  <option value="">Select branch</option>
+                  <option value="Branch 1 (Near Sindhu Samaj School, Bairagarh)">B1 – Near Sindhu Samaj School, Bairagarh</option>
+                  <option value="Branch 2 (S-6 Sarvoday Colony, CTO, Bairagarh)">B2 – S-6 Sarvoday Colony, CTO, Bairagarh</option>
+                  <option value="Vertex Library (Bairagarh)">Vertex Library – Bairagarh</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">Send Demo Request on WhatsApp</button>
+              <div id="form-thanks" class="form-thanks" role="status">
+                Thank you! WhatsApp has been opened with your demo request. If it did not open automatically, please call us on 8889995273.
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. LOCATIONS -->
+    <!--
+      To replace the Location cards below with interactive Google Maps embeds:
+      1. Open Google Maps and search for the branch location.
+      2. Click "Share" -> "Embed a map" -> copy the <iframe ...> HTML.
+      3. Paste that <iframe> inside the relevant card div rendered by JS (or directly here)
+         with width="100%" height="220" style="border:0; border-radius:12px;" loading="lazy".
+    -->
+    <section class="section why-section reveal" id="locations">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Visit Us</div>
+          <h2>Our locations in Bairagarh, Bhopal</h2>
+        </div>
+
+        <div class="grid grid-3" id="locations-grid"></div>
+      </div>
+    </section>
+
+    <!-- 15. FAQ -->
+    <section class="section reveal" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">FAQ</div>
+          <h2>Frequently asked questions</h2>
+        </div>
+
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 16. FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 style="color:#fff; font-size:1.5rem; margin-bottom:0.4rem;">Vertex Academy of Education</h3>
+          <p style="margin:0 0 0.75rem; font-size:0.93rem;">A path of success to peak...</p>
+          <p style="margin:0; font-size:0.86rem; color:var(--yellow); font-weight:600;">An ISO 9001:2015 Certified Institute</p>
+        </div>
+
+        <div>
+          <h4>Contact &amp; Social</h4>
+          <ul class="footer-links" id="footer-phones"></ul>
+          <div style="margin-top:0.85rem;">
+            <a id="footer-ig" href="https://www.instagram.com/vertex.academy" target="_blank" rel="noopener" style="color:var(--yellow); font-weight:600; font-size:0.92rem;">Instagram: @vertex.academy</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Addresses (Bairagarh, Bhopal)</h4>
+          <ul class="footer-links" id="footer-addresses"></ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> Vertex Academy of Education, Bairagarh, Bhopal.</span>
+        <span>An ISO 9001:2015 Certified Institute</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a id="fab-wa" href="https://wa.me/918889995273" target="_blank" rel="noopener" class="fab-wa" aria-label="Chat on WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  </a>
+
+  <!-- Mobile Sticky Bottom Bar -->
+  <div class="mobile-bar" role="region" aria-label="Quick actions">
+    <a id="mobile-call" href="tel:8889995273" class="btn btn-navy btn-sm">Call Now</a>
+    <a href="#demo-form" class="btn btn-primary btn-sm">Free Demo</a>
+  </div>
+
+  <script>
+    /* =====================================================================
+       CENTRAL CONFIGURATION OBJECT — Edit all institute details here
+       ===================================================================== */
+    const SITE_CONFIG = {
+      name: "Vertex Academy of Education",
+      badge: "An ISO 9001:2015 Certified Institute",
+      phones: ["8889995273", "8889995275", "8889995276"],
+      whatsapp: "918889995273",
+      instagram: "https://www.instagram.com/vertex.academy",
+
+      branches: [
+        {
+          id: "B1",
+          label: "Branch 1 (B1)",
+          title: "Vertex Academy – Branch 1",
+          address: "Near Sindhu Samaj School, Bairagarh, Bhopal",
+          phone: "8889995273",
+          mapsLink: "https://share.google/sM8q3Vdi44wNio4r6"
+        },
+        {
+          id: "B2",
+          label: "Branch 2 (B2)",
+          title: "Vertex Academy – Branch 2",
+          address: "S-6 Sarvoday Colony, CTO, Bairagarh, Bhopal",
+          phone: "8889995275",
+          mapsLink: "" // Leave empty to hide the "Get Directions" button
+        },
+        {
+          id: "LIB",
+          label: "Study Library",
+          title: "Vertex Library",
+          address: "Vertex Library, Bairagarh, Bhopal",
+          phone: "8889995276",
+          mapsLink: "https://share.google/bVFDGsaTA0mnIIgDq"
+        }
+      ],
+
+      classroomImages: [
+        { src: "class1.jpg", alt: "Smart-board AC classroom at Vertex Academy", label: "Smart-Board Classroom", sub: "AC & comfortable seating" },
+        { src: "class2.jpg", alt: "Student seating and classroom view at Vertex Academy", label: "Interactive Learning Space", sub: "Focused small batches" },
+        { src: "building.jpg", alt: "Vertex Academy building in Bairagarh, Bhopal", label: "Vertex Academy", sub: "Bairagarh, Bhopal" }
+      ],
+
+      libraryImages: [
+        { src: "library1.jpg", alt: "Quiet study hall inside Vertex Library", label: "Vertex Library", sub: "Peaceful 24/7 Study Hall" },
+        { src: "library2.jpg", alt: "Comfortable seating and desks at Vertex Library", label: "Comfortable Desks", sub: "High-speed Wi-Fi & AC" },
+        { src: "library1.jpg", alt: "Focused environment at Vertex Library Bairagarh", label: "Resource Support", sub: "Reference books available" }
+      ],
+
+      batches: [
+        {
+          title: "Class 10 — Branch 1 (B1)",
+          type: "summary",
+          details: "Monday to Saturday, 5:30 PM to 8:30 PM. Batch size: 25 students."
+        },
+        {
+          title: "Class 11 & 12 — Branch 1 (B1)",
+          type: "timetable",
+          rows: [
+            { day: "Monday, Wednesday, Friday", schedule: "Chemistry: 5:30 – 7:00 PM | Physics: 7:00 – 8:30 PM" },
+            { day: "Tuesday, Thursday, Saturday", schedule: "Maths: 7:00 – 9:00 PM" },
+            { day: "Sunday", schedule: "Tests" }
+          ]
+        },
+        {
+          title: "Branch 2 (B2)",
+          type: "summary",
+          details: "Batch details coming soon. Call to enquire."
+        },
+        {
+          title: "Other Classes (Class 6–9)",
+          type: "summary",
+          details: "Call for batch timings."
+        }
+      ],
+
+      faculty: [
+        {
+          name: "Manish Nagpal",
+          subjects: "Physics and Maths",
+          qualification: "B.Sc.",
+          experience: "", // Leave empty to hide
+          photo: "faculty1.jpg",
+          initials: "MN"
+        },
+        {
+          name: "Deepak Patidar",
+          subjects: "Maths",
+          qualification: "B.Sc.",
+          experience: "",
+          photo: "faculty2.jpg",
+          initials: "DP"
+        },
+        {
+          name: "Rohit Dangi",
+          subjects: "Chemistry and Biology",
+          qualification: "B.Sc.",
+          experience: "",
+          photo: "faculty3.jpg",
+          initials: "RD"
+        }
+      ],
+
+      SHOW_RESULTS: false,
+      results: [
+        // Example: { name: "", exam: "", score: "" }
+      ],
+
+      SHOW_REVIEWS: false,
+      reviews: [
+        // Example: { name: "", role: "", quote: "" }
+      ],
+
+      faqs: [
+        {
+          q: "What are the course fees?",
+          a: "Contact us by phone or WhatsApp for fee details for your specific class and course."
+        },
+        {
+          q: "Do you offer a free demo class?",
+          a: "Yes. We offer a 10-day free demo so students and parents can experience our teaching, classrooms, and test pattern before enrolling."
+        },
+        {
+          q: "Is any scholarship available?",
+          a: "Students scoring above 95% in Class 10 or 12 boards may get a 15% fee concession. Contact us for details."
+        },
+        {
+          q: "What is the batch size?",
+          a: "We keep batches small for personal attention. For example, Class 10 at Branch 1 has a batch size of 25 students."
+        },
+        {
+          q: "How does the test series work?",
+          a: "We conduct weekly topic-wise and unit-wise tests, monthly unit-wise tests, and Sunday tests."
+        },
+        {
+          q: "Are doubt-clearing sessions available?",
+          a: "Yes, doubt sessions are held on holidays and on regular class days whenever students need extra help."
+        },
+        {
+          q: "How can I join Vertex Library?",
+          a: "Vertex Library in Bairagarh offers 24/7 access with a peaceful environment, AC, high-speed Wi-Fi, comfortable seating, and reference books. Message us on WhatsApp or call to enquire."
+        },
+        {
+          q: "Which branch should I choose — B1 or B2?",
+          a: "Branch 1 is near Sindhu Samaj School, Bairagarh, and Branch 2 is at S-6 Sarvoday Colony, CTO, Bairagarh. Choose whichever is closer to you, or call us for current batch availability."
+        }
+      ]
+    };
+
+    /* =====================================================================
+       RENDERING & INTERACTIVITY
+       ===================================================================== */
+    const waBase = `https://wa.me/${SITE_CONFIG.whatsapp}`;
+    const primaryPhone = SITE_CONFIG.phones[0];
+
+    // Logo fallback
+    const logoImg = document.getElementById("site-logo");
+    const logoFallback = document.getElementById("site-logo-fallback");
+    logoImg.addEventListener("error", () => {
+      logoImg.style.display = "none";
+      logoFallback.style.display = "inline-flex";
+    });
+
+    // Global links
+    document.getElementById("header-call").href = `tel:${primaryPhone}`;
+    document.getElementById("offer-call").href = `tel:${primaryPhone}`;
+    document.getElementById("mobile-call").href = `tel:${primaryPhone}`;
+    document.getElementById("form-phone-link").href = `tel:${primaryPhone}`;
+    document.getElementById("form-phone-link").textContent = primaryPhone;
+    document.getElementById("header-wa").href = `${waBase}?text=${encodeURIComponent("Hello Vertex Academy, I would like to enquire about admission.")}`;
+    document.getElementById("fab-wa").href = `${waBase}?text=${encodeURIComponent("Hello Vertex Academy, I have a question.")}`;
+    document.getElementById("lib-wa-btn").href = `${waBase}?text=${encodeURIComponent("Hello, I would like to enquire about Vertex Library in Bairagarh.")}`;
+    document.getElementById("footer-ig").href = SITE_CONFIG.instagram;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Gallery helper with graceful fallback
+    function renderGallery(containerId, items) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      items.forEach(item => {
+        const frame = document.createElement("div");
+        frame.className = "media-frame";
+
+        const img = document.createElement("img");
+        img.src = item.src;
+        img.alt = item.alt;
+        img.loading = "lazy";
+
+        const fallback = document.createElement("div");
+        fallback.className = "media-fallback";
+        fallback.style.display = "none";
+        fallback.innerHTML = `<span>${item.label}</span><small>${item.sub}</small>`;
+
+        img.addEventListener("error", () => {
+          img.style.display = "none";
+          fallback.style.display = "flex";
+        });
+
+        frame.appendChild(img);
+        frame.appendChild(fallback);
+        container.appendChild(frame);
+      });
+    }
+    renderGallery("classroom-gallery", SITE_CONFIG.classroomImages);
+    renderGallery("library-gallery", SITE_CONFIG.libraryImages);
+
+    // Batch timings
+    const batchesEl = document.getElementById("batches-container");
+    SITE_CONFIG.batches.forEach(batch => {
+      const card = document.createElement("div");
+      card.className = "card";
+      if (batch.type === "timetable") {
+        const rowsHtml = batch.rows.map(r => `<tr><td><strong>${r.day}</strong></td><td>${r.schedule}</td></tr>`).join("");
+        card.innerHTML = `
+          <h3>${batch.title}</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Day</th><th>Schedule</th></tr></thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        card.innerHTML = `<h3>${batch.title}</h3><p>${batch.details}</p>`;
+      }
+      batchesEl.appendChild(card);
+    });
+
+    // Faculty
+    const facultyEl = document.getElementById("faculty-grid");
+    SITE_CONFIG.faculty.forEach(f => {
+      const card = document.createElement("article");
+      card.className = "card faculty-card";
+
+      const avatar = document.createElement("div");
+      avatar.className = "faculty-avatar";
+      const img = document.createElement("img");
+      img.src = f.photo;
+      img.alt = f.name;
+      img.loading = "lazy";
+
+      const initials = document.createElement("span");
+      initials.className = "faculty-initials";
+      initials.textContent = f.initials;
+      initials.style.display = "none";
+
+      img.addEventListener("error", () => {
+        img.style.display = "none";
+        initials.style.display = "inline";
+      });
+      avatar.appendChild(img);
+      avatar.appendChild(initials);
+
+      const expHtml = f.experience ? `<p class="faculty-qual" style="margin-top:0.25rem;">${f.experience}</p>` : "";
+      card.appendChild(avatar);
+      card.insertAdjacentHTML("beforeend", `
+        <h3>${f.name}</h3>
+        <div class="faculty-subject">${f.subjects}</div>
+        <p class="faculty-qual">${f.qualification}</p>
+        ${expHtml}
+      `);
+      facultyEl.appendChild(card);
+    });
+
+    // Conditional Results section
+    if (SITE_CONFIG.SHOW_RESULTS && SITE_CONFIG.results.length > 0) {
+      document.getElementById("results-section").style.display = "block";
+      const resGrid = document.getElementById("results-grid");
+      SITE_CONFIG.results.forEach(r => {
+        resGrid.insertAdjacentHTML("beforeend", `<div class="card"><h3>${r.name}</h3><p>${r.exam} &middot; ${r.score}</p></div>`);
+      });
+    }
+
+    // Conditional Reviews section
+    if (SITE_CONFIG.SHOW_REVIEWS && SITE_CONFIG.reviews.length > 0) {
+      document.getElementById("reviews-section").style.display = "block";
+      const revGrid = document.getElementById("reviews-grid");
+      SITE_CONFIG.reviews.forEach(r => {
+        revGrid.insertAdjacentHTML("beforeend", `<div class="card"><p>"${r.quote}"</p><p style="margin-top:0.75rem; font-weight:600; color:var(--navy);">${r.name}${r.role ? ` · ${r.role}` : ""}</p></div>`);
+      });
+    }
+
+    // Locations
+    const locGrid = document.getElementById("locations-grid");
+    SITE_CONFIG.branches.forEach(b => {
+      const dirBtn = b.mapsLink
+        ? `<a href="${b.mapsLink}" target="_blank" rel="noopener" class="btn btn-navy btn-sm">Get Directions</a>`
+        : "";
+      locGrid.insertAdjacentHTML("beforeend", `
+        <div class="card location-card">
+          <div>
+            <div class="location-badge">${b.label}</div>
+            <h3>${b.title}</h3>
+            <p>${b.address}</p>
+            <p style="margin-top:0.5rem;"><strong>Phone:</strong> <a href="tel:${b.phone}" style="color:var(--red); font-weight:600;">${b.phone}</a></p>
+          </div>
+          <div class="location-actions">
+            ${dirBtn}
+            <a href="tel:${b.phone}" class="btn btn-outline btn-sm">Call</a>
+          </div>
+        </div>
+      `);
+    });
+
+    // FAQ
+    const faqEl = document.getElementById("faq-list");
+    SITE_CONFIG.faqs.forEach(item => {
+      faqEl.insertAdjacentHTML("beforeend", `
+        <details class="faq-item">
+          <summary>${item.q}</summary>
+          <p>${item.a}</p>
+        </details>
+      `);
+    });
+
+    // Footer phones & addresses
+    const footerPhones = document.getElementById("footer-phones");
+    SITE_CONFIG.phones.forEach(p => {
+      footerPhones.insertAdjacentHTML("beforeend", `<li><a href="tel:${p}">${p}</a></li>`);
+    });
+    const footerAddresses = document.getElementById("footer-addresses");
+    SITE_CONFIG.branches.forEach(b => {
+      footerAddresses.insertAdjacentHTML("beforeend", `<li><strong>${b.label}:</strong> ${b.address}</li>`);
+    });
+
+    // Demo Form -> WhatsApp redirect
+    document.getElementById("enquiry-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("f-name").value.trim();
+      const phone = document.getElementById("f-phone").value.trim();
+      const cls = document.getElementById("f-class").value;
+      const course = document.getElementById("f-course").value;
+      const branch = document.getElementById("f-branch").value;
+
+      if (!name || !phone || !cls || !course || !branch) {
+        alert("Please fill in all required fields.");
+        return;
+      }
+
+      const msg = `Hello Vertex Academy, I would like to book a Free Demo Class.\n\nName: ${name}\nPhone: ${phone}\nClass: ${cls}\nCourse: ${course}\nPreferred Branch: ${branch}`;
+      window.open(`${waBase}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      document.getElementById("form-thanks").style.display = "block";
+      e.target.reset();
+    });
+
+    // Scroll reveal animation
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!prefersReduced && "IntersectionObserver" in window) {
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+    } else {
+      document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
+    }
+  </script>
+</body>
+</html>
